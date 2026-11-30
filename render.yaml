@@ -7,7 +7,7 @@ services:
     startCommand: npm start
     healthCheckPath: /health
     envVars:
-      - key: DASHSCOPE_API_KEY
+      - key: sk-ws-H.YMLHDDR.xi4Z.MEUCIQC3NJ7tVd2Fzz2p01SqYngANzjuiSstbY4wlLOxOfkpNAIgZVJER7Xwa-VGsP-X0CAWHansONYTWAlReKHB5oryitY
         sync: false
       - key: QWEN_MODEL
         value: qwen-plus
