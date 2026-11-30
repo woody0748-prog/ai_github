@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: haibao-go-qwen-proxy
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: DASHSCOPE_API_KEY
+        sync: false
+      - key: QWEN_MODEL
+        value: qwen-plus
+      - key: ALLOWED_ORIGIN
+        value: https://woody0748-prog.github.io
