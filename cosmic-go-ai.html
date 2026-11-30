@@ -7,16 +7,10 @@
   <title>海宝星际围棋 · COSMIC GO AI</title>
   <style>
     :root{color-scheme:dark;--cyan:#66f4ff;--violet:#ad7aff;--glass:rgba(15,20,45,.72);--line:rgba(160,190,255,.18)}
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;overflow-x:hidden;color:#eef4ff;font-family:Inter,"Segoe UI","Microsoft YaHei",sans-serif;background:radial-gradient(ellipse at 18% 20%,rgba(80,35,155,.38),transparent 38%),radial-gradient(ellipse at 82% 72%,rgba(0,110,150,.28),transparent 35%),#050711}
-    body:before,body:after{content:"";position:fixed;inset:-45%;z-index:-2;pointer-events:none;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 15%,rgba(70,42,160,.12) 22%,transparent 32%,rgba(0,200,230,.11) 47%,transparent 57%,rgba(180,90,255,.1) 72%,transparent 83%);filter:blur(48px);animation:orbit 48s linear infinite}
-    body:after{inset:-25%;opacity:.7;filter:blur(78px);animation-duration:75s;animation-direction:reverse}
-    @keyframes orbit{to{transform:rotate(360deg)}}
-    .stars{position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 18%,#fff 60%,transparent),radial-gradient(1px 1px at 76% 32%,#a9eaff 60%,transparent),radial-gradient(1.5px 1.5px at 52% 81%,#fff 60%,transparent),radial-gradient(1px 1px at 91% 76%,#d2aaff 60%,transparent),radial-gradient(1px 1px at 29% 64%,#fff 60%,transparent),radial-gradient(1px 1px at 68% 12%,#fff 60%,transparent);background-size:340px 310px;opacity:.72;animation:twinkle 5s ease-in-out infinite alternate}
-    @keyframes twinkle{to{opacity:.35}}
-    .app{width:min(1120px,calc(100% - 32px));margin:auto;padding:28px 0 36px}
-    header{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:14px}.brand-mark{display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(102,244,255,.5);border-radius:15px;color:var(--cyan);font-size:25px;background:linear-gradient(145deg,rgba(102,244,255,.13),rgba(173,122,255,.12));box-shadow:0 0 28px rgba(80,210,255,.15),inset 0 0 18px rgba(130,100,255,.12)}
-    h1{margin:0;letter-spacing:.08em;font-size:clamp(20px,3vw,29px)}.subtitle{margin-top:5px;color:#8998bd;font-size:11px;letter-spacing:.2em}.online{color:#a7b5d4;font-size:12px;letter-spacing:.08em}.online:before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:#5af5c1;box-shadow:0 0 12px #5af5c1}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;overflow-x:hidden;color:#eef4ff;font-family:Inter,"Segoe UI","Microsoft YaHei",sans-serif;background:radial-gradient(ellipse at 18% 20%,rgba(80,35,155,.38),transparent 38%),radial-gradient(ellipse at 82% 72%,rgba(0,110,150,.28),transparent 35%),#050711}
+    body:before,body:after{content:"";position:fixed;inset:-45%;z-index:-2;pointer-events:none;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 15%,rgba(70,42,160,.12) 22%,transparent 32%,rgba(0,200,230,.11) 47%,transparent 57%,rgba(180,90,255,.1) 72%,transparent 83%);filter:blur(48px);animation:orbit 48s linear infinite}body:after{inset:-25%;opacity:.7;filter:blur(78px);animation-duration:75s;animation-direction:reverse}@keyframes orbit{to{transform:rotate(360deg)}}
+    .stars{position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 18%,#fff 60%,transparent),radial-gradient(1px 1px at 76% 32%,#a9eaff 60%,transparent),radial-gradient(1.5px 1.5px at 52% 81%,#fff 60%,transparent),radial-gradient(1px 1px at 91% 76%,#d2aaff 60%,transparent),radial-gradient(1px 1px at 29% 64%,#fff 60%,transparent),radial-gradient(1px 1px at 68% 12%,#fff 60%,transparent);background-size:340px 310px;opacity:.72;animation:twinkle 5s ease-in-out infinite alternate}@keyframes twinkle{to{opacity:.35}}
+    .app{width:min(1120px,calc(100% - 32px));margin:auto;padding:28px 0 36px}header{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:14px}.brand-mark{display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(102,244,255,.5);border-radius:15px;color:var(--cyan);font-size:25px;background:linear-gradient(145deg,rgba(102,244,255,.13),rgba(173,122,255,.12));box-shadow:0 0 28px rgba(80,210,255,.15),inset 0 0 18px rgba(130,100,255,.12)}h1{margin:0;letter-spacing:.08em;font-size:clamp(20px,3vw,29px)}.subtitle{margin-top:5px;color:#8998bd;font-size:11px;letter-spacing:.2em}.online{color:#a7b5d4;font-size:12px;letter-spacing:.08em}.online:before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:#5af5c1;box-shadow:0 0 12px #5af5c1}
     .layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:20px;align-items:start}.panel{border:1px solid var(--line);border-radius:22px;background:var(--glass);box-shadow:0 20px 70px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.04);backdrop-filter:blur(18px)}.board-panel{padding:clamp(12px,3vw,25px)}.board-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 2px 15px}.board-label{color:#aab9da;font-size:12px;letter-spacing:.13em}.turn-pill{display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:8px 12px;color:#dce5ff;background:rgba(255,255,255,.045);font-size:12px;transition:.25s}.turn-pill.thinking{border-color:rgba(173,122,255,.55);background:rgba(173,122,255,.11);box-shadow:0 0 20px rgba(173,122,255,.12)}.turn-dot{width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 12px rgba(255,255,255,.7)}.turn-pill.white .turn-dot{background:#edf3fb;border:1px solid white;box-shadow:0 0 10px rgba(100,220,255,.7)}.turn-pill.thinking .turn-dot{animation:pulse 1s ease-in-out infinite alternate}@keyframes pulse{to{transform:scale(.55);opacity:.45}}
     .canvas-wrap{width:100%;max-width:720px;margin:auto;overflow:hidden;border-radius:14px;background:radial-gradient(ellipse at 40% 30%,rgba(255,255,255,.10),transparent 60%),linear-gradient(145deg,#bd874a,#93602f);box-shadow:0 12px 35px rgba(0,0,0,.35),inset 0 0 30px rgba(64,31,8,.25)}canvas{display:block;width:100%;aspect-ratio:1;touch-action:manipulation;cursor:crosshair}.canvas-wrap.ai-turn canvas{cursor:wait}
     .side{display:grid;gap:14px}.status-card,.controls-card,.info-card{padding:18px}.section-title{margin:0 0 15px;color:#8d9cbe;font-size:11px;letter-spacing:.18em;text-transform:uppercase}.player{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid transparent;border-radius:14px;background:rgba(255,255,255,.035);transition:.25s}.player+.player{margin-top:9px}.player.active{border-color:rgba(102,244,255,.36);background:rgba(102,244,255,.075);box-shadow:0 0 20px rgba(102,244,255,.07)}.stone-icon{width:23px;height:23px;flex:0 0 auto;border-radius:50%;background:radial-gradient(circle at 32% 28%,#717b91,#10131d 68%);box-shadow:0 3px 7px #000}.stone-icon.white{background:radial-gradient(circle at 32% 26%,#fff,#d6e0ef 70%);box-shadow:0 2px 8px rgba(0,0,0,.5)}.player-name{flex:1;font-size:13px}.player-name small{display:block;margin-top:4px;color:#8795b6;font-size:10px}.capture-count{color:var(--cyan);font-size:18px;font-weight:700}.turn-message{min-height:38px;margin-top:13px;padding:10px 11px;border-radius:11px;color:#b7c5e3;background:rgba(0,0,0,.2);font-size:12px;line-height:1.5}
@@ -27,186 +21,88 @@
 <body>
   <div class="stars"></div>
   <main class="app">
-    <header>
-      <div class="brand"><div class="brand-mark">✦</div><div><h1>海宝星际围棋</h1><div class="subtitle">HAIBAO COSMIC GO · AI EDITION</div></div></div>
-      <div class="online">星域连接正常</div>
-    </header>
+    <header><div class="brand"><div class="brand-mark">✦</div><div><h1>海宝星际围棋</h1><div class="subtitle">HAIBAO COSMIC GO · AI EDITION</div></div></div><div class="online">星域连接正常</div></header>
     <div class="layout">
-      <section class="panel board-panel">
-        <div class="board-top"><div class="board-label">星际棋盘 · <span id="boardSizeLabel">9 路</span></div><div class="turn-pill" id="turnPill"><span class="turn-dot"></span><span id="turnText">黑棋回合</span></div></div>
-        <div class="canvas-wrap" id="canvasWrap"><canvas id="board" aria-label="海宝星际围棋棋盘"></canvas></div>
-      </section>
+      <section class="panel board-panel"><div class="board-top"><div class="board-label">星际棋盘 · <span id="boardSizeLabel">9 路</span></div><div class="turn-pill" id="turnPill"><span class="turn-dot"></span><span id="turnText">黑棋回合</span></div></div><div class="canvas-wrap" id="canvasWrap"><canvas id="board" aria-label="海宝星际围棋棋盘"></canvas></div></section>
       <aside class="side">
-        <section class="panel status-card">
-          <h2 class="section-title">对局状态 / STATUS</h2>
-          <div class="player active" id="blackPlayer"><span class="stone-icon"></span><span class="player-name">黑棋 <small>BLACK · 玩家先行</small></span><span class="capture-count" id="blackCaptures">0</span></div>
-          <div class="player" id="whitePlayer"><span class="stone-icon white"></span><span class="player-name">白棋 <small id="whiteLabel">WHITE · AI</small></span><span class="capture-count" id="whiteCaptures">0</span></div>
-          <div class="turn-message" id="message">黑棋先行。落子后 AI 将自动思考并落子。</div>
-        </section>
-        <section class="panel controls-card">
-          <h2 class="section-title">控制台 / CONTROL</h2>
-          <div class="controls">
-            <select id="sizeSelect" aria-label="选择棋盘大小"><option value="9">9 路棋盘 · 快速对局</option><option value="13">13 路棋盘 · 标准练习</option><option value="19">19 路棋盘 · 完整棋局</option></select>
-            <div class="toggle-row"><span>人机对局模式</span><button class="toggle on" id="aiToggle" aria-label="切换人机对局" aria-pressed="true"></button></div>
-            <button class="primary" id="newGame">✦　开启新对局</button>
-            <div class="controls-row"><button id="undo">↶　悔棋</button><button id="pass">跳过一手　→</button></div>
-          </div>
-        </section>
-        <section class="panel info-card"><h2 class="section-title">操作提示 / GUIDE</h2><div class="hint">点击棋盘交叉点落子。提掉对方棋串会获得提子数。<br>海宝 AI 会优先提子、应对危险棋串，并在棋盘上布局。</div></section>
+        <section class="panel status-card"><h2 class="section-title">对局状态 / STATUS</h2><div class="player active" id="blackPlayer"><span class="stone-icon"></span><span class="player-name">黑棋 <small>BLACK · 玩家先行</small></span><span class="capture-count" id="blackCaptures">0</span></div><div class="player" id="whitePlayer"><span class="stone-icon white"></span><span class="player-name">白棋 <small id="whiteLabel">WHITE · 海宝 AI</small></span><span class="capture-count" id="whiteCaptures">0</span></div><div class="turn-message" id="message">玩家执黑。AI 会根据棋局应手。</div></section>
+        <section class="panel controls-card"><h2 class="section-title">控制台 / CONTROL</h2><div class="controls"><select id="sizeSelect" aria-label="选择棋盘大小"><option value="9">9 路棋盘 · 快速对局</option><option value="13">13 路棋盘 · 标准练习</option><option value="19">19 路棋盘 · 完整棋局</option></select><div class="toggle-row"><span>人机对局模式</span><button class="toggle on" id="aiToggle" aria-label="切换人机对局" aria-pressed="true"></button></div><button class="primary" id="newGame">✦　开启新对局</button><div class="controls-row"><button id="undo">↶　悔棋</button><button id="pass">跳过一手　→</button></div></div></section>
+        <section class="panel info-card"><h2 class="section-title">操作提示 / GUIDE</h2><div class="hint">AI 已调整为战术与布局优先：会吃子、救棋、避免自紧气，并按角边中布局。<br>提示：这是本地启发式 AI，不等同职业棋力；当前不自动计算终局目数。</div></section>
       </aside>
     </div>
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
-    const canvas = document.getElementById("board");
-    const ctx = canvas.getContext("2d");
-    const sizeSelect = document.getElementById("sizeSelect");
-    const messageEl = document.getElementById("message");
-    const toastEl = document.getElementById("toast");
-    let size = 9, board = [], turn = 1, captures = [0, 0, 0], history = [], positions = [];
-    let consecutivePasses = 0, gameOver = false, hoverPoint = null, aiMode = true, aiThinking = false, aiTimer = null, toastTimer;
+    "use strict";
+    const canvas=document.getElementById("board"),ctx=canvas.getContext("2d"),sizeSelect=document.getElementById("sizeSelect"),messageEl=document.getElementById("message"),toastEl=document.getElementById("toast");
+    let size=9,board=[],turn=1,captures=[0,0,0],history=[],positions=[],consecutivePasses=0,gameOver=false,hoverPoint=null,aiMode=true,aiThinking=false,aiTimer=null,toastTimer;
+    function blankBoard(n){return Array.from({length:n},()=>Array(n).fill(0));}
+    function cloneBoard(b){return b.map(row=>row.slice());}
+    function boardKey(b){return b.map(row=>row.join("")).join("/");}
+    function saveState(){history.push({board:cloneBoard(board),turn,captures:captures.slice(),positions:positions.slice(),consecutivePasses,gameOver});}
+    function showToast(text){toastEl.textContent=text;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.classList.remove("show"),1800);}
+    function announce(text){messageEl.textContent=text;}
+    function neighbors(x,y,n=size){const out=[];if(x>0)out.push([x-1,y]);if(x<n-1)out.push([x+1,y]);if(y>0)out.push([x,y-1]);if(y<n-1)out.push([x,y+1]);return out;}
+    function getGroup(b,x,y){const color=b[y][x],stack=[[x,y]],seen=new Set([y*size+x]),stones=[],liberties=new Set();while(stack.length){const[cx,cy]=stack.pop();stones.push([cx,cy]);for(const[nx,ny]of neighbors(cx,cy)){if(b[ny][nx]===0)liberties.add(ny*size+nx);else if(b[ny][nx]===color){const k=ny*size+nx;if(!seen.has(k)){seen.add(k);stack.push([nx,ny]);}}}}return{stones,liberties};}
+    function simulateMove(source,x,y,color,checkKo=true){if(!source[y]||source[y][x]!==0)return{ok:false,reason:"occupied"};const next=cloneBoard(source);next[y][x]=color;let captured=0;const examined=new Set();for(const[nx,ny]of neighbors(x,y)){if(next[ny][nx]!==3-color)continue;const id=ny*size+nx;if(examined.has(id))continue;const g=getGroup(next,nx,ny);for(const[sx,sy]of g.stones)examined.add(sy*size+sx);if(g.liberties.size===0){for(const[sx,sy]of g.stones)next[sy][sx]=0;captured+=g.stones.length;}}const own=getGroup(next,x,y);if(own.liberties.size===0)return{ok:false,reason:"suicide"};const key=boardKey(next);if(checkKo&&positions.length>=2&&key===positions[positions.length-2])return{ok:false,reason:"ko"};return{ok:true,board:next,captured,key};}
+    function applyMove(x,y,color){const r=simulateMove(board,x,y,color);if(!r.ok)return r;saveState();board=r.board;captures[color]+=r.captured;positions.push(r.key);consecutivePasses=0;return r;}
+    function playAt(x,y){if(gameOver||aiThinking||(aiMode&&turn!==1))return;const color=turn,r=applyMove(x,y,color);if(!r.ok){if(r.reason==="ko"){showToast("劫争：不能立即回提");announce("简单劫争规则：不能立即回提。");}else if(r.reason==="occupied")showToast("此处已有棋子");else{showToast("无气落子：这一步不合法");announce("无气落子不合法，请选择其他交叉点。");}return;}announce(r.captured?`${color===1?"黑棋":"白棋"}提掉 ${r.captured} 子。`:"落子完成。");if(r.captured)showToast(`提掉 ${r.captured} 子！`);turn=3-color;updateUI();drawBoard();if(aiMode&&turn===2)scheduleAI();}
 
-    function blankBoard(n) { return Array.from({length:n}, () => Array(n).fill(0)); }
-    function cloneBoard(b) { return b.map(row => row.slice()); }
-    function boardKey(b) { return b.map(row => row.join("")).join("/"); }
-    function saveState() { history.push({board:cloneBoard(board),turn,captures:captures.slice(),positions:positions.slice(),consecutivePasses,gameOver}); }
-    function showToast(text) { toastEl.textContent=text; toastEl.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>toastEl.classList.remove("show"),1800); }
-    function announce(text) { messageEl.textContent=text; }
-    function neighbors(x,y) { const a=[]; if(x>0)a.push([x-1,y]); if(x<size-1)a.push([x+1,y]); if(y>0)a.push([x,y-1]); if(y<size-1)a.push([x,y+1]); return a; }
-
-    function getGroup(b,x,y) {
-      const color=b[y][x], stack=[[x,y]], seen=new Set([`${x},${y}`]), stones=[], liberties=new Set();
-      while(stack.length){const [cx,cy]=stack.pop();stones.push([cx,cy]);for(const[nx,ny]of neighbors(cx,cy)){if(b[ny][nx]===0)liberties.add(`${nx},${ny}`);else if(b[ny][nx]===color){const k=`${nx},${ny}`;if(!seen.has(k)){seen.add(k);stack.push([nx,ny]);}}}}
-      return {stones,liberties};
-    }
-
-    function simulateMove(source,x,y,color,checkKo=true) {
-      if(source[y][x]!==0)return {ok:false,reason:"occupied"};
-      const next=cloneBoard(source);next[y][x]=color;let captured=0;
-      for(const[nx,ny]of neighbors(x,y))if(next[ny][nx]===3-color){const group=getGroup(next,nx,ny);if(group.liberties.size===0){for(const[gx,gy]of group.stones)next[gy][gx]=0;captured+=group.stones.length;}}
-      if(getGroup(next,x,y).liberties.size===0)return {ok:false,reason:"suicide"};
-      const key=boardKey(next);
-      if(checkKo&&positions.length>=2&&key===positions[positions.length-2])return {ok:false,reason:"ko"};
-      return {ok:true,board:next,captured,key};
-    }
-
-    function applyMove(x,y,color) {
-      const result=simulateMove(board,x,y,color);
-      if(!result.ok)return result;
-      saveState();board=result.board;captures[color]+=result.captured;positions.push(result.key);consecutivePasses=0;
-      return result;
-    }
-
-    function playAt(x,y) {
-      if(gameOver||aiThinking||(aiMode&&turn!==1))return;
-      const color=turn,result=applyMove(x,y,color);
-      if(!result.ok){if(result.reason==="ko"){showToast("劫争：不能立即回提");announce("简单劫争规则：不能立即回提。");}else if(result.reason==="occupied")showToast("此处已有棋子");else{showToast("无气落子：这一步不合法");announce("无气落子不合法，请选择其他交叉点。");}return;}
-      if(result.captured){announce(`${color===1?"黑棋":"白棋"}落子，提掉 ${result.captured} 子。`);showToast(`提掉 ${result.captured} 子！`);}else announce("落子完成。");
-      turn=3-color;updateUI();drawBoard();if(aiMode&&turn===2)scheduleAI();
-    }
-
-    function scheduleAI() {
-      if(gameOver||!aiMode||turn!==2)return;
-      aiThinking=true;updateUI();announce("海宝 AI 正在计算最佳落点……");clearTimeout(aiTimer);
-      aiTimer=setTimeout(()=>{if(!aiMode||gameOver){aiThinking=false;updateUI();return;}makeAIMove();aiThinking=false;updateUI();drawBoard();},650+Math.random()*500);
-    }
-
-    function chooseAIMove() {
-      const candidates=[],center=(size-1)/2;
+    // 评估合法着法：真实提子、解救己方打吃、制造有效打吃、棋串气数与开局角边布局。
+    // 用同一套规则模拟着法，避免 AI 选择自杀或立即送吃的点。
+    function chooseAIMove(){const moves=[],center=(size-1)/2,occupied=board.flat().filter(Boolean).length;let best=null;
       for(let y=0;y<size;y++)for(let x=0;x<size;x++){
-        const result=simulateMove(board,x,y,2,true);if(!result.ok)continue;
-        let atari=0,saveBonus=0;
+        const r=simulateMove(board,x,y,2,true);if(!r.ok)continue;
+        let capturedGroups=0,atariGroups=0,saveStones=0,saveGroups=0,seenOpp=new Set(),seenOwn=new Set();
         for(const[nx,ny]of neighbors(x,y)){
-          if(board[ny][nx]===1){const group=getGroup(board,nx,ny);if(group.liberties.size===1)saveBonus+=group.stones.length*8;}
-          if(result.board[ny][nx]===1){const group=getGroup(result.board,nx,ny);if(group.liberties.size===1)atari++;}
+          if(r.board[ny][nx]===1){const id=ny*size+nx;if(!seenOpp.has(id)){const g=getGroup(r.board,nx,ny);for(const[sx,sy]of g.stones)seenOpp.add(sy*size+sx);if(g.liberties.size===1)atariGroups++;}}
+          if(board[ny][nx]===1){const id=ny*size+nx;if(!seenOwn.has(id)){const before=getGroup(board,nx,ny);for(const[sx,sy]of before.stones)seenOwn.add(sy*size+sx);if(before.liberties.size===1){const after=getGroup(r.board,x,y);if(after.liberties.size>1){saveGroups++;saveStones+=before.stones.length;}}}}
         }
-        const ownGroup=getGroup(result.board,x,y);
-        const distance=Math.abs(x-center)+Math.abs(y-center);
-        const starBonus=isStarPoint(x,y)?13:0;
-        const nearby=countNearbyStones(x,y)*2;
-        const edgePenalty=(x===0||y===0||x===size-1||y===size-1)?-5:0;
-        const score=result.captured*55+saveBonus+atari*10+starBonus+nearby+edgePenalty-distance*.36+Math.random()*4+Math.min(ownGroup.liberties.size,5);
-        candidates.push({x,y,score});
+        // Captured group count is distinct from captured stones; reward both without inflating one large group.
+        const seenCaptured=new Set();for(const[nx,ny]of neighbors(x,y))if(board[ny][nx]===1&&r.board[ny][nx]===0){const id=ny*size+nx;if(!seenCaptured.has(id)){const g=getGroup(board,nx,ny);for(const[sx,sy]of g.stones)seenCaptured.add(sy*size+sx);capturedGroups++;}}
+        const own=getGroup(r.board,x,y),libs=own.liberties.size;
+        let score=r.captured*130+capturedGroups*18+saveStones*42+saveGroups*30;
+        // Atari is useful only when the target is actually short of liberties and the move is not a self-atari.
+        score+=atariGroups*9;
+        if(libs===1)score-=150;else if(libs===2)score-=28;else score+=Math.min(libs,6)*1.5;
+        // Opening: take corners, then sides; avoid the former center-seeking bias.
+        if(occupied<size*1.5){score+=openingScore(x,y);}
+        // Prefer useful spacing from existing stones; avoid random adjacent clumping and isolated filler.
+        const nearest=nearestStoneDistance(x,y);if(occupied){score+=Math.min(nearest,4)*2.1;if(nearest===1)score-=2;}
+        const friendly=countAdjacentColor(r.board,x,y,2),enemy=countAdjacentColor(r.board,x,y,1);
+        if(friendly>=2)score+=friendly*2.5;if(enemy>=2&&libs>2)score+=enemy*1.5;
+        // Mild preference for connecting separate friendly groups; no bonus for blindly filling one's own eye.
+        const joinedFriendlyGroups=countDistinctAdjacentGroups(board,x,y,2);score+=Math.max(0,joinedFriendlyGroups-1)*7;
+        if(isTrueEye(board,x,y,2))score-=55;
+        // Board-edge points themselves are poor; the second/third line gets a small shape bonus.
+        const edge=Math.min(x,y,size-1-x,size-1-y);if(edge===0)score-=35;else if(edge===1)score+=3;else if(edge===2)score+=5;
+        // Tiny deterministic positional preference with just enough variety to avoid repeated ties.
+        score+=Math.random()*1.5;
+        moves.push({x,y,score,captured:r.captured,libs});if(!best||score>best.score)best={x,y,score,captured:r.captured,libs};
       }
-      if(!candidates.length)return null;
-      candidates.sort((a,b)=>b.score-a.score);
-      const top=candidates.slice(0,Math.min(4,candidates.length));return top[Math.floor(Math.random()*top.length)];
+      if(!moves.length)return null;
+      // Pass only when the board is crowded and every remaining legal play is a poor filler.
+      if(occupied>size*size*.48&&best.score< -18)return null;
+      return best;
     }
-
-    function makeAIMove() {
-      const move=chooseAIMove();
-      if(!move){passTurn(true);return;}
-      const result=applyMove(move.x,move.y,2);
-      if(!result.ok){passTurn(true);return;}
-      turn=1;
-      if(result.captured){announce(`海宝 AI 落子并提掉 ${result.captured} 子。轮到你。`);showToast(`AI 提掉 ${result.captured} 子`);}
-      else announce("海宝 AI 已落子。轮到你。");
-    }
-
-    function countNearbyStones(x,y) { let count=0;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){if(!dx&&!dy)continue;const nx=x+dx,ny=y+dy;if(nx>=0&&ny>=0&&nx<size&&ny<size&&board[ny][nx])count+=Math.max(0,3-Math.abs(dx)-Math.abs(dy));}return count; }
-    function isStarPoint(x,y) { const p=size===9?[2,4,6]:size===13?[3,6,9]:[3,9,15];return p.includes(x)&&p.includes(y); }
-
-    function passTurn(fromAI=false) {
-      if(gameOver||aiThinking&&!fromAI)return;
-      saveState();consecutivePasses++;
-      if(consecutivePasses>=2){gameOver=true;aiThinking=false;announce("双方连续跳过，对局结束。点击“开启新对局”再来一局。");showToast("对局结束");}
-      else if(fromAI){turn=1;announce("海宝 AI 选择跳过。轮到你。");showToast("AI 跳过");}
-      else{const passed=turn;turn=3-turn;announce(`${passed===1?"黑棋":"白棋"}选择跳过，轮到${turn===1?"黑棋":"白棋"}。`);if(aiMode&&turn===2)scheduleAI();}
-      updateUI();drawBoard();
-    }
-
-    function undoMove() {
-      if(aiThinking){showToast("AI 思考中，稍后再试");return;}
-      if(!history.length){showToast("没有可悔棋的步骤");return;}
-      let steps=aiMode?2:1;
-      while(steps-->0&&history.length){const s=history.pop();board=s.board;turn=s.turn;captures=s.captures;positions=s.positions;consecutivePasses=s.consecutivePasses;gameOver=s.gameOver;}
-      announce(aiMode?"已撤销玩家和 AI 的最近一步。":"已撤销上一步。");showToast("悔棋成功");updateUI();drawBoard();
-    }
-
-    function newGame() {
-      clearTimeout(aiTimer);aiThinking=false;size=Number(sizeSelect.value);board=blankBoard(size);turn=1;captures=[0,0,0];history=[];positions=[boardKey(board)];consecutivePasses=0;gameOver=false;hoverPoint=null;
-      document.getElementById("boardSizeLabel").textContent=`${size} 路`;
-      document.getElementById("whiteLabel").textContent=aiMode?"WHITE · 海宝 AI":"WHITE · 玩家";
-      announce(aiMode?"玩家执黑。落子后海宝 AI 将自动思考并落子。":"黑棋先行。双人对局模式已启用。");updateUI();drawBoard();showToast(`${size} 路棋盘已就绪`);
-    }
-
-    function updateUI() {
-      document.getElementById("turnText").textContent=aiThinking?"AI 正在思考":gameOver?"对局结束":turn===1?"黑棋回合":"白棋回合";
-      document.getElementById("turnPill").classList.toggle("white",turn===2);document.getElementById("turnPill").classList.toggle("thinking",aiThinking);
-      document.getElementById("canvasWrap").classList.toggle("ai-turn",aiThinking);document.getElementById("blackPlayer").classList.toggle("active",!gameOver&&turn===1);document.getElementById("whitePlayer").classList.toggle("active",!gameOver&&turn===2);
-      document.getElementById("blackCaptures").textContent=captures[1];document.getElementById("whiteCaptures").textContent=captures[2];document.getElementById("pass").disabled=aiThinking||gameOver;document.getElementById("undo").disabled=aiThinking||!history.length;
-    }
-
-    function resizeCanvas() { const rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.width*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);drawBoard(); }
-    function drawBoard() {
-      const width=canvas.clientWidth;if(!width||!board.length)return;const dpr=window.devicePixelRatio||1;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,width);
-      const pad=width*(size>=19?.065:.09),step=(width-pad*2)/(size-1);const wood=ctx.createLinearGradient(0,0,width,width);wood.addColorStop(0,"rgba(255,225,164,.13)");wood.addColorStop(.55,"rgba(255,196,111,.04)");wood.addColorStop(1,"rgba(82,39,12,.13)");ctx.fillStyle=wood;ctx.fillRect(0,0,width,width);
-      ctx.strokeStyle="rgba(54,34,19,.78)";ctx.lineWidth=Math.max(1,width/650);
-      for(let i=0;i<size;i++){const p=pad+i*step;ctx.beginPath();ctx.moveTo(pad,p);ctx.lineTo(width-pad,p);ctx.stroke();ctx.beginPath();ctx.moveTo(p,pad);ctx.lineTo(p,width-pad);ctx.stroke();}
-      const stars=size===19?[3,9,15]:size===13?[3,6,9]:[2,4,6];ctx.fillStyle="rgba(52,32,18,.9)";
-      for(const gx of stars)for(const gy of stars){ctx.beginPath();ctx.arc(pad+gx*step,pad+gy*step,Math.max(2,step*.075),0,Math.PI*2);ctx.fill();}
-      if(hoverPoint&&!gameOver&&!aiThinking&&board[hoverPoint.y][hoverPoint.x]===0&&(!aiMode||turn===1)){ctx.globalAlpha=.42;drawStone(pad+hoverPoint.x*step,pad+hoverPoint.y*step,step*.43,turn);ctx.globalAlpha=1;}
-      for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(board[y][x])drawStone(pad+x*step,pad+y*step,step*.43,board[y][x]);
-    }
-
-    function drawStone(x,y,radius,color) {
-      ctx.save();ctx.shadowColor=color===1?"rgba(0,0,0,.58)":"rgba(65,190,255,.32)";ctx.shadowBlur=radius*.55;ctx.shadowOffsetY=radius*.13;
-      const g=ctx.createRadialGradient(x-radius*.32,y-radius*.38,radius*.05,x,y,radius);
-      if(color===1){g.addColorStop(0,"#6d7482");g.addColorStop(.28,"#242a36");g.addColorStop(1,"#080a10");}else{g.addColorStop(0,"#fff");g.addColorStop(.55,"#edf3fb");g.addColorStop(1,"#b8c5d8");}
-      ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();ctx.shadowColor="transparent";ctx.lineWidth=Math.max(1,radius*.045);ctx.strokeStyle=color===1?"rgba(255,255,255,.15)":"rgba(65,85,110,.25)";ctx.stroke();ctx.restore();
-    }
-
-    function canvasPoint(event) {
-      const rect=canvas.getBoundingClientRect(),width=rect.width,pad=width*(size>=19?.065:.09),step=(width-pad*2)/(size-1),px=event.clientX-rect.left,py=event.clientY-rect.top,x=Math.round((px-pad)/step),y=Math.round((py-pad)/step);
-      if(x<0||y<0||x>=size||y>=size||Math.abs(px-(pad+x*step))>step*.48||Math.abs(py-(pad+y*step))>step*.48)return null;return{x,y};
-    }
-
-    canvas.addEventListener("click",event=>{if(aiMode&&(turn!==1||aiThinking))return;const p=canvasPoint(event);if(p)playAt(p.x,p.y);});
-    canvas.addEventListener("pointermove",event=>{hoverPoint=canvasPoint(event);drawBoard();});canvas.addEventListener("pointerleave",()=>{hoverPoint=null;drawBoard();});
-    document.getElementById("newGame").addEventListener("click",newGame);document.getElementById("undo").addEventListener("click",undoMove);document.getElementById("pass").addEventListener("click",()=>passTurn(false));
-    document.getElementById("aiToggle").addEventListener("click",function(){aiMode=!aiMode;this.classList.toggle("on",aiMode);this.setAttribute("aria-pressed",String(aiMode));newGame();announce(aiMode?"已切换为人机对局，玩家执黑。":"已切换为双人对局模式。");});
-    document.querySelectorAll("button").forEach(button=>button.addEventListener("click",()=>{if(button.classList.contains("toggle"))return;button.classList.add("clicked");setTimeout(()=>button.classList.remove("clicked"),220);}));
-    sizeSelect.addEventListener("change",newGame);window.addEventListener("resize",resizeCanvas);newGame();resizeCanvas();
+    function openingScore(x,y){const edge=Math.min(x,y,size-1-x,size-1-y),cornerDistance=Math.min(Math.abs(x-(size-1))+Math.abs(y-(size-1)),Math.abs(x)+Math.abs(y-(size-1)),Math.abs(x-(size-1))+Math.abs(y),Math.abs(x)+Math.abs(y));let s=0;if(edge===2||edge===3)s+=14;if(edge===1)s+=3;if(cornerDistance>=4&&cornerDistance<=7)s+=8;if(isStarPoint(x,y))s+=8;const c=(size-1)/2;s-=Math.max(0,4-Math.abs(x-c)-Math.abs(y-c))*2;return s;}
+    function isStarPoint(x,y){const p=size===9?[2,4,6]:size===13?[3,6,9]:[3,9,15];return p.includes(x)&&p.includes(y);}
+    function nearestStoneDistance(x,y){let best=99;for(let yy=0;yy<size;yy++)for(let xx=0;xx<size;xx++)if(board[yy][xx])best=Math.min(best,Math.abs(x-xx)+Math.abs(y-yy));return best;}
+    function countAdjacentColor(b,x,y,color){return neighbors(x,y).filter(([nx,ny])=>b[ny][nx]===color).length;}
+    function countDistinctAdjacentGroups(b,x,y,color){const seen=new Set();let count=0;for(const[nx,ny]of neighbors(x,y))if(b[ny][nx]===color){const id=ny*size+nx;if(!seen.has(id)){count++;for(const[sx,sy]of getGroup(b,nx,ny).stones)seen.add(sy*size+sx);}}return count;}
+    function isTrueEye(b,x,y,color){if(neighbors(x,y).some(([nx,ny])=>b[ny][nx]!==color))return false;let wrong=0;for(const[dx,dy]of [[-1,-1],[1,-1],[-1,1],[1,1]]){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=size||ny>=size)wrong++;else if(b[ny][nx]===3-color)wrong++;}return wrong<=(x===0||y===0||x===size-1||y===size-1?1:0);}
+    function scheduleAI(){if(gameOver||!aiMode||turn!==2)return;aiThinking=true;updateUI();announce("海宝 AI 正在分析棋形与应手……");clearTimeout(aiTimer);aiTimer=setTimeout(()=>{if(!aiMode||gameOver){aiThinking=false;updateUI();return;}makeAIMove();aiThinking=false;updateUI();drawBoard();},650+Math.random()*450);}
+    function makeAIMove(){const m=chooseAIMove();if(!m){passTurn(true);return;}const r=applyMove(m.x,m.y,2);if(!r.ok){announce("AI 未找到安全落点，选择停一手。");passTurn(true);return;}turn=1;if(r.captured){announce(`海宝 AI 提掉 ${r.captured} 子。轮到你。`);showToast(`AI 提掉 ${r.captured} 子`);}else announce("海宝 AI 已应手。轮到你。");}
+    function passTurn(fromAI=false){if(gameOver||(aiThinking&&!fromAI))return;saveState();consecutivePasses++;if(consecutivePasses>=2){gameOver=true;aiThinking=false;announce("双方连续停着，对局结束。当前版本不自动计算目数。");showToast("对局结束");}else if(fromAI){turn=1;announce("海宝 AI 判断暂时没有合适的官子着法，选择停一手。轮到你。");showToast("AI 停着");}else{const passed=turn;turn=3-turn;announce(`${passed===1?"黑棋":"白棋"}选择停着，轮到${turn===1?"黑棋":"白棋"}。`);if(aiMode&&turn===2)scheduleAI();}updateUI();drawBoard();}
+    function undoMove(){if(aiThinking){showToast("AI 思考中，稍后再试");return;}if(!history.length){showToast("没有可悔棋的步骤");return;}let count=aiMode?2:1;while(count-->0&&history.length){const s=history.pop();board=s.board;turn=s.turn;captures=s.captures;positions=s.positions;consecutivePasses=s.consecutivePasses;gameOver=s.gameOver;}announce(aiMode?"已撤销玩家与 AI 最近一轮落子。":"已撤销上一步。");showToast("悔棋成功");updateUI();drawBoard();}
+    function newGame(){clearTimeout(aiTimer);aiThinking=false;size=Number(sizeSelect.value);board=blankBoard(size);turn=1;captures=[0,0,0];history=[];positions=[boardKey(board)];consecutivePasses=0;gameOver=false;hoverPoint=null;document.getElementById("boardSizeLabel").textContent=`${size} 路`;document.getElementById("whiteLabel").textContent=aiMode?"WHITE · 海宝 AI":"WHITE · 玩家";announce(aiMode?"玩家执黑。AI 会根据棋局应手。":"双人对局模式已启用，黑棋先行。");updateUI();drawBoard();showToast(`${size} 路棋盘已就绪`);}
+    function updateUI(){document.getElementById("turnText").textContent=aiThinking?"AI 正在思考":gameOver?"对局结束":turn===1?"黑棋回合":"白棋回合";document.getElementById("turnPill").classList.toggle("white",turn===2);document.getElementById("turnPill").classList.toggle("thinking",aiThinking);document.getElementById("canvasWrap").classList.toggle("ai-turn",aiThinking);document.getElementById("blackPlayer").classList.toggle("active",!gameOver&&turn===1);document.getElementById("whitePlayer").classList.toggle("active",!gameOver&&turn===2);document.getElementById("blackCaptures").textContent=captures[1];document.getElementById("whiteCaptures").textContent=captures[2];document.getElementById("pass").disabled=aiThinking||gameOver;document.getElementById("undo").disabled=aiThinking||!history.length;}
+    function resizeCanvas(){const rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.width*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);drawBoard();}
+    function drawBoard(){const width=canvas.clientWidth;if(!width||!board.length)return;const dpr=window.devicePixelRatio||1;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,width);const pad=width*(size>=19?.065:.09),step=(width-pad*2)/(size-1),wood=ctx.createLinearGradient(0,0,width,width);wood.addColorStop(0,"rgba(255,225,164,.13)");wood.addColorStop(.55,"rgba(255,196,111,.04)");wood.addColorStop(1,"rgba(82,39,12,.13)");ctx.fillStyle=wood;ctx.fillRect(0,0,width,width);ctx.strokeStyle="rgba(54,34,19,.78)";ctx.lineWidth=Math.max(1,width/650);for(let i=0;i<size;i++){const p=pad+i*step;ctx.beginPath();ctx.moveTo(pad,p);ctx.lineTo(width-pad,p);ctx.stroke();ctx.beginPath();ctx.moveTo(p,pad);ctx.lineTo(p,width-pad);ctx.stroke();}const stars=size===19?[3,9,15]:size===13?[3,6,9]:[2,4,6];ctx.fillStyle="rgba(52,32,18,.9)";for(const gx of stars)for(const gy of stars){ctx.beginPath();ctx.arc(pad+gx*step,pad+gy*step,Math.max(2,step*.075),0,Math.PI*2);ctx.fill();}if(hoverPoint&&!gameOver&&!aiThinking&&board[hoverPoint.y][hoverPoint.x]===0&&(!aiMode||turn===1)){ctx.globalAlpha=.42;drawStone(pad+hoverPoint.x*step,pad+hoverPoint.y*step,step*.43,turn);ctx.globalAlpha=1;}for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(board[y][x])drawStone(pad+x*step,pad+y*step,step*.43,board[y][x]);}
+    function drawStone(x,y,r,color){ctx.save();ctx.shadowColor=r===undefined?"transparent":color===1?"rgba(0,0,0,.58)":"rgba(65,190,255,.32)";ctx.shadowBlur=r*.55;ctx.shadowOffsetY=r*.13;const g=ctx.createRadialGradient(x-r*.32,y-r*.38,r*.05,x,y,r);if(color===1){g.addColorStop(0,"#6d7482");g.addColorStop(.28,"#242a36");g.addColorStop(1,"#080a10");}else{g.addColorStop(0,"#fff");g.addColorStop(.55,"#edf3fb");g.addColorStop(1,"#b8c5d8");}ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();ctx.shadowColor="transparent";ctx.lineWidth=Math.max(1,r*.045);ctx.strokeStyle=color===1?"rgba(255,255,255,.15)":"rgba(65,85,110,.25)";ctx.stroke();ctx.restore();}
+    function canvasPoint(e){const rect=canvas.getBoundingClientRect(),w=rect.width,pad=w*(size>=19?.065:.09),step=(w-pad*2)/(size-1),px=e.clientX-rect.left,py=e.clientY-rect.top,x=Math.round((px-pad)/step),y=Math.round((py-pad)/step);if(x<0||y<0||x>=size||y>=size||Math.abs(px-(pad+x*step))>step*.48||Math.abs(py-(pad+y*step))>step*.48)return null;return{x,y};}
+    canvas.addEventListener("click",e=>{if(aiMode&&(turn!==1||aiThinking))return;const p=canvasPoint(e);if(p)playAt(p.x,p.y);});canvas.addEventListener("pointermove",e=>{hoverPoint=canvasPoint(e);drawBoard();});canvas.addEventListener("pointerleave",()=>{hoverPoint=null;drawBoard();});
+    document.getElementById("newGame").addEventListener("click",newGame);document.getElementById("undo").addEventListener("click",undoMove);document.getElementById("pass").addEventListener("click",()=>passTurn(false));document.getElementById("aiToggle").addEventListener("click",function(){aiMode=!aiMode;this.classList.toggle("on",aiMode);this.setAttribute("aria-pressed",String(aiMode));newGame();});document.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{if(b.classList.contains("toggle"))return;b.classList.add("clicked");setTimeout(()=>b.classList.remove("clicked"),220);}));sizeSelect.addEventListener("change",newGame);window.addEventListener("resize",resizeCanvas);newGame();resizeCanvas();
   </script>
 </body>
 </html>
