@@ -1,48 +1,42 @@
-# 海宝星际围棋：千问 API 后端代理
+# 海宝星际围棋：Windows 本地千问测试版
 
-前端由 GitHub Pages 托管。千问 API Key 仅保存在后端托管平台环境变量，绝不要写进 HTML、浏览器或 Git 仓库。
+此版本使用纯 Python 标准库，不需要安装 Node.js、Flask 或 pip 包。后端只绑定 `127.0.0.1`，API Key 从当前 PowerShell 进程环境变量读取，网页代码和 GitHub 仓库都不会包含密钥。
 
-## 部署到 Render
+## Windows 启动步骤
 
-1. 在 Render 选择 **New → Blueprint**，连接 `woody0748-prog/ai_github`，使用根目录 `render.yaml` 创建服务。后端入口位于 `backend/`。
-2. 在 Render 服务的 **Environment** 中添加 `DASHSCOPE_API_KEY`，粘贴百炼控制台创建的 Key。可选设置 `QWEN_MODEL`（默认 `qwen-plus`）及 `QWEN_ENDPOINT`（默认 DashScope OpenAI 兼容接口）。
-3. `ALLOWED_ORIGIN` 设为游戏网站的来源 `https://woody0748-prog.github.io`。Render 生成服务域名后，访问 `https://你的服务域名/health` 确认返回 `{"ok":true,...}`。
-4. 在游戏 **安全连接 / PROXY** 卡片填服务根地址，如 `https://haibao-go-qwen-proxy.onrender.com`，点击“保存代理地址”。前端自动调用 `/api/move` 和 `/api/chat`。
-5. API Key 粘贴位置只在 Render 服务的 **Environment → Add Environment Variable**：键名 `DASHSCOPE_API_KEY`，值为百炼 API Key。不要将密钥发给 Copilot 或贴入网页代理地址框。
+1. 确认 Python 可用：在 PowerShell 运行 `python --version`。如果找不到命令，请从 https://www.python.org/downloads/windows/ 安装 Python，并勾选 **Add python.exe to PATH**。
+2. 解压项目 ZIP，打开解压后的项目根目录（能看到 `app.py`、`cosmic-go-ai.html`）。在该文件夹空白处右键，选择“在终端中打开”。
+3. 运行：
 
-Render Blueprint 也可请求在部署时输入 `DASHSCOPE_API_KEY`。如果 Render 没有提示，部署后去 Environment 页面新增即可，再触发 redeploy。
+   ```powershell
+   Set-ExecutionPolicy -Scope Process Bypass
+   .\run-windows.ps1
+   ```
 
-## 功能
+   脚本会以不回显的方式提示输入 DashScope Key；粘贴后按 Enter。请使用新建的 Key，不要复用曾发在聊天中的旧 Key。Key 仅用于当前进程，退出时会清除。
+4. 看到本地服务地址后，在浏览器打开 **http://127.0.0.1:8000/**。必须使用这个地址，不要双击 HTML 文件，也不要打开 GitHub Pages 地址。页面和代理由同一个本地 Python 服务提供，前端默认调用 `/api/move`。
+5. 测试完成，在 PowerShell 按 **Ctrl+C** 停止服务。
 
-- `/api/move`：为指定黑/白棋色生成候选落点，供玩家对 AI 和 AI 自对弈使用。
-- `/api/chat`：传入问题、当前棋盘和有限对话历史，返回围棋教学/局势讲解。
-- 前端保留规则校验；模型着法遇到非法时会校验重试或使用提示过的本地简易兜底。
-- AI 自对弈连续调用模型会消耗 API 额度，请暂停或停止；后端有每 IP 每分钟 30 次的基础限流。
-
-## 本地运行
-
-```bash
-cd backend
-npm install
-export DASHSCOPE_API_KEY='在本地终端粘贴 Key，不要提交'
-export ALLOWED_ORIGIN='http://localhost:8080'
-npm start
-```
-
-Windows PowerShell：
+若脚本策略或文件关联阻止运行，可以在项目根目录 PowerShell 直接用以下方式启动（Key 输入不回显）：
 
 ```powershell
-cd backend
-npm install
-$env:DASHSCOPE_API_KEY='在本地终端粘贴 Key，不要提交'
-$env:ALLOWED_ORIGIN='http://localhost:8080'
-npm start
+$secure = Read-Host '输入新的 DashScope API Key' -AsSecureString
+$ptr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)
+try {
+  $env:DASHSCOPE_API_KEY = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($ptr)
+  $env:QWEN_MODEL = 'qwen-plus'
+  python .\app.py
+} finally {
+  [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($ptr)
+  Remove-Item Env:\DASHSCOPE_API_KEY -ErrorAction SilentlyContinue
+}
 ```
 
-千问采用 DashScope OpenAI 兼容 Chat Completions 接口。参考：[阿里云百炼官方文档](https://help.aliyun.com/zh/model-studio/compatibility-of-openai-with-dashscope)。
+健康检查：打开 http://127.0.0.1:8000/health，应看到 `{"ok":true,...}`。
 
-## 安全提醒
+## 说明
 
-- 如果 Key 曾公开，立即在百炼禁用并重新创建。
-- 这是公开网页服务；CORS 不等于身份认证，基础内存限流也不适合抵御有意滥用。请在云服务设置消费预算/告警，必要时添加用户认证和更强的分布式限流。不要把它当作可无限公开使用的免费 API。
-- 千问是通用大模型而非专业围棋引擎。网页会校验坐标合法性，但语言模型仍可能给出较弱的棋理建议。
+- 代理地址固定为本机同源 `/api/move`，不需要在游戏页面填写代理 URL。
+- 千问通用大模型并非围棋专用引擎。网页会校验占点、自杀和简单劫争；模型给出非法着法时会要求重新选择，棋力不保证职业水平。
+- 这是本地测试服务器，不要通过端口映射、隧道或公网反向代理暴露到互联网。
+- API Key 曾经出现在聊天中，应先在阿里云百炼撤销旧 Key，并创建新 Key 再使用。
