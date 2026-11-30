@@ -1,27 +1,30 @@
 # 海宝星际围棋：千问 API 后端代理
 
-前端仍由 GitHub Pages 提供静态托管，千问 API Key 只放在独立后端服务的环境变量中，不放进 HTML、浏览器或 Git 仓库。
+前端由 GitHub Pages 托管。千问 API Key 仅保存在后端托管平台环境变量，绝不要写进 HTML、浏览器或 Git 仓库。
 
-## 一键部署代理到 Render
+## 部署到 Render
 
-1. 将本仓库推送到 GitHub（后端入口在 `backend/`，根目录有 `render.yaml`）。
-2. 登录 [Render](https://render.com/)，选择 **New → Blueprint**，连接 `woody0748-prog/ai_github`，按提示创建服务 `haibao-go-qwen-proxy`。
-3. 在 Render 服务的 **Environment** 页面添加/填写：
-   - `DASHSCOPE_API_KEY`：粘贴你在阿里云百炼创建的千问 API Key。只填在这里，不要发给 Copilot、不要贴在网页输入框、不要提交到 Git。
-   - `QWEN_MODEL`：默认 `qwen-plus`，可按百炼账户可用模型调整。
-   - `ALLOWED_ORIGIN`：保留 `https://woody0748-prog.github.io`，限制只允许你的 GitHub Pages 网站跨域调用。
-4. 在 Render 部署日志中找到服务域名，例如 `https://haibao-go-qwen-proxy.onrender.com`。先打开该域名加 `/health`，看到 `{"ok":true,...}` 表示服务已启动。
-5. 打开游戏，在“后端代理地址”中填 `https://你的Render域名/api/move`，点击“保存代理地址”，开启新对局即可。
+1. 在 Render 选择 **New → Blueprint**，连接 `woody0748-prog/ai_github`，使用根目录 `render.yaml` 创建服务。后端入口位于 `backend/`。
+2. 在 Render 服务的 **Environment** 中添加 `DASHSCOPE_API_KEY`，粘贴百炼控制台创建的 Key。可选设置 `QWEN_MODEL`（默认 `qwen-plus`）及 `QWEN_ENDPOINT`（默认 DashScope OpenAI 兼容接口）。
+3. `ALLOWED_ORIGIN` 设为游戏网站的来源 `https://woody0748-prog.github.io`。Render 生成服务域名后，访问 `https://你的服务域名/health` 确认返回 `{"ok":true,...}`。
+4. 在游戏 **安全连接 / PROXY** 卡片填服务根地址，如 `https://haibao-go-qwen-proxy.onrender.com`，点击“保存代理地址”。前端自动调用 `/api/move` 和 `/api/chat`。
+5. API Key 粘贴位置只在 Render 服务的 **Environment → Add Environment Variable**：键名 `DASHSCOPE_API_KEY`，值为百炼 API Key。不要将密钥发给 Copilot 或贴入网页代理地址框。
 
-Render 免费服务可能休眠，首次唤醒会慢一些；请查看 Render 当前套餐与额度。也可在其他支持 Node.js 的托管平台部署 `backend/`，设置相同环境变量。
+Render Blueprint 也可请求在部署时输入 `DASHSCOPE_API_KEY`。如果 Render 没有提示，部署后去 Environment 页面新增即可，再触发 redeploy。
+
+## 功能
+
+- `/api/move`：为指定黑/白棋色生成候选落点，供玩家对 AI 和 AI 自对弈使用。
+- `/api/chat`：传入问题、当前棋盘和有限对话历史，返回围棋教学/局势讲解。
+- 前端保留规则校验；模型着法遇到非法时会校验重试或使用提示过的本地简易兜底。
+- AI 自对弈连续调用模型会消耗 API 额度，请暂停或停止；后端有每 IP 每分钟 30 次的基础限流。
 
 ## 本地运行
 
 ```bash
 cd backend
 npm install
-# macOS/Linux
-export DASHSCOPE_API_KEY='在此终端安全地粘贴你的 Key'
+export DASHSCOPE_API_KEY='在本地终端粘贴 Key，不要提交'
 export ALLOWED_ORIGIN='http://localhost:8080'
 npm start
 ```
@@ -31,16 +34,15 @@ Windows PowerShell：
 ```powershell
 cd backend
 npm install
-$env:DASHSCOPE_API_KEY='在此终端安全地粘贴你的 Key'
+$env:DASHSCOPE_API_KEY='在本地终端粘贴 Key，不要提交'
 $env:ALLOWED_ORIGIN='http://localhost:8080'
 npm start
 ```
 
-网页通过 `POST /api/move` 发送棋盘状态；后端调用 DashScope OpenAI 兼容 Chat Completions 接口。API Key 从 `DASHSCOPE_API_KEY` 环境变量读取。端点可通过 `QWEN_ENDPOINT` 覆盖。详细接口请参阅[阿里云百炼官方文档](https://help.aliyun.com/zh/model-studio/compatibility-of-openai-with-dashscope)。
+千问采用 DashScope OpenAI 兼容 Chat Completions 接口。参考：[阿里云百炼官方文档](https://help.aliyun.com/zh/model-studio/compatibility-of-openai-with-dashscope)。
 
-## 安全与棋力说明
+## 安全提醒
 
-- **不要把真实 API Key 写入前端、README、GitHub Actions 日志或公开聊天。**如果曾经公开过，请立即在百炼控制台禁用并重新创建。
-- 代理包含基础请求频率限制，但公开 URL 仍可能被滥用；可设置严格的 `ALLOWED_ORIGIN`，并在 Render/云平台增加认证、配额和访问限制，监控千问费用。
-- CORS 不是身份认证，不能防止非浏览器直接请求。公开部署需要自行添加用户认证/速率限制及消费上限。
-- 大语言模型并非围棋专用引擎，可能给出非法或较弱的着法。前端会检查落点并重试/使用明确提示的本地应急应手；专业棋力应接 KataGo 等围棋引擎。
+- 如果 Key 曾公开，立即在百炼禁用并重新创建。
+- 这是公开网页服务；CORS 不等于身份认证，基础内存限流也不适合抵御有意滥用。请在云服务设置消费预算/告警，必要时添加用户认证和更强的分布式限流。不要把它当作可无限公开使用的免费 API。
+- 千问是通用大模型而非专业围棋引擎。网页会校验坐标合法性，但语言模型仍可能给出较弱的棋理建议。

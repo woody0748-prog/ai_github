@@ -1,8 +1,9 @@
 {
   "name": "haibao-go-qwen-proxy",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "Secure Qwen API proxy for 海宝星际围棋",
+  "type": "module",
+  "description": "Secure Qwen proxy for 海宝星际围棋 chat, teaching and play",
   "main": "server.js",
   "scripts": { "start": "node server.js" },
   "engines": { "node": ">=20" },
